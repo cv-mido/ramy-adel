@@ -383,6 +383,7 @@ h1 .hl {
 
 .float-card {
   position: absolute;
+  max-width: calc(100% - 24px);
   display: flex;
   align-items: center;
   gap: 9px;
@@ -395,11 +396,12 @@ h1 .hl {
   -webkit-backdrop-filter: blur(8px);
   animation: bob 6s ease-in-out infinite;
 }
-.float-card-1 { inset-inline-start: -6px; top: 16%; }
-.float-card-2 { inset-inline-end: -6px; bottom: 12%; animation-delay: -3s; }
+.float-card-1 { inset-inline-start: 12px; top: 12px; }
+.float-card-2 { inset-inline-end: 12px; bottom: 12px; animation-delay: -3s; }
 .fc-ico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--green-soft); flex: none; }
 .fc-ico svg { width: 17px; height: 17px; fill: none; stroke: var(--green); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.fc-text { display: flex; flex-direction: column; line-height: 1.35; }
+.fc-text { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+.fc-text b, .fc-text small { overflow-wrap: anywhere; }
 .fc-text b { font-size: .82rem; font-weight: 800; }
 .fc-text small { font-size: .7rem; color: var(--muted); }
 
