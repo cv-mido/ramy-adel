@@ -30,6 +30,40 @@
     applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
   }
 
+  /* ---------------- language ---------------- */
+  var LANG_KEY = 'ramy-lang';
+  var langBtn = document.getElementById('langToggle');
+  var TITLE = {
+    ar: 'رامى عادل عبد الكريم | معلم لغة عربية وأخصائي تخاطب وتعديل سلوك',
+    en: 'Ramy Adel Abdel Karim | Arabic Language Teacher and Speech Specialist'
+  };
+
+  function currentLang() {
+    return root.getAttribute('data-lang') === 'en' ? 'en' : 'ar';
+  }
+
+  function applyLang(lang, persist) {
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+    root.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+    document.title = TITLE[lang] || TITLE.ar;
+    if (langBtn) {
+      langBtn.textContent = lang === 'en' ? 'ع' : 'EN';
+      langBtn.setAttribute('aria-label', lang === 'en' ? 'التبديل إلى العربية' : 'Switch to English');
+      langBtn.setAttribute('title', lang === 'en' ? 'التبديل إلى العربية' : 'Switch to English');
+    }
+    if (persist) {
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    }
+  }
+
+  if (langBtn) {
+    langBtn.addEventListener('click', function () {
+      applyLang(currentLang() === 'ar' ? 'en' : 'ar', true);
+    });
+    applyLang(currentLang(), false);
+  }
+
   /* ---------------- reading progress ---------------- */
   var bar = document.querySelector('.progress span');
   function updateProgress() {
@@ -95,5 +129,3 @@
     sections.forEach(function (s) { spy.observe(s); });
   }
 })();
-
-/* build: 2 */
