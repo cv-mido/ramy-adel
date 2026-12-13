@@ -773,80 +773,62 @@ html[data-theme="dark"] .mini-wa:hover { color: #04231c; background: #4fbf9c; bo
 .social-strip-label { font-size: .84rem; font-weight: 800; color: var(--muted); }
 .social-btn-lg { padding: 10px 18px; font-size: .9rem; }
 
-/* footer credit */
-.credit {
-  margin-top: 22px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.credit-kicker {
-  font-size: .62rem;
-  font-weight: 700;
-  letter-spacing: .16em;
-  color: var(--muted);
-  text-transform: uppercase;
-  margin: 0;
-}
-.credit-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: .86rem;
-  font-weight: 800;
-  color: var(--ink);
-  padding: 2px 0;
-  border-bottom: 1.5px solid var(--gold);
-  border-bottom-color: color-mix(in srgb, var(--gold) 60%, transparent);
-  transition: color .2s ease, border-color .2s ease;
-}
-.credit-link svg {
-  width: 15px;
-  height: 15px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: .75;
-  transition: transform .2s ease, opacity .2s ease;
-}
-.credit-link:hover { color: var(--green); border-color: var(--green); }
-.credit-link:hover svg { transform: translate(1px, -1px); opacity: 1; }
-.credit-note {
-  font-size: .8rem;
-  color: var(--muted);
-  max-width: 30ch;
-  line-height: 1.8;
-}
-.credit-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 3px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
-  background: color-mix(in srgb, var(--green) 7%, transparent);
-  font-size: .74rem;
-  font-weight: 700;
-  color: var(--green);
-  transition: background .2s ease, border-color .2s ease, transform .2s ease;
-}
-.credit-btn svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
-.credit-btn:hover { background: color-mix(in srgb, var(--green) 13%, transparent); border-color: color-mix(in srgb, var(--green) 55%, transparent); transform: translateY(-1px); }
-
-/* footer */
+/* footer credit bar */
 .footer {
-  padding: 30px 0 40px;
+  padding: 14px 0 16px;
   border-top: 1px solid var(--line);
   background: var(--page-bg);
 }
-.footer-inner { text-align: center; }
-.footer-name { font-size: .84rem; color: var(--muted); line-height: 1.9; }
+.footer-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.credit-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color .2s ease;
+}
+.credit-who {
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 45%, transparent);
+  padding-bottom: 1px;
+}
+.credit-name:hover { color: var(--ink); }
+.credit-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--green) 32%, transparent);
+  background: color-mix(in srgb, var(--green) 7%, transparent);
+  font-size: .68rem;
+  font-weight: 700;
+  color: var(--green);
+  white-space: nowrap;
+  transition: background .2s ease, border-color .2s ease;
+}
+.credit-btn svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+.credit-btn:hover { background: color-mix(in srgb, var(--green) 14%, transparent); border-color: color-mix(in srgb, var(--green) 58%, transparent); }
+
+@media (max-width: 420px) {
+  .credit-pre { display: none; }
+}
+@media (max-width: 380px) {
+  .credit-name { font-size: .68rem; }
+  .credit-btn { font-size: .64rem; padding: 5px 9px; }
+}
 
 /* reveal */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
