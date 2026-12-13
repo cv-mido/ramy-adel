@@ -773,6 +773,11 @@ html[data-theme="dark"] .mini-wa:hover { color: #04231c; background: #4fbf9c; bo
 .social-strip-label { font-size: .84rem; font-weight: 800; color: var(--muted); }
 .social-btn-lg { padding: 10px 18px; font-size: .9rem; }
 
+/* CV download */
+.cv-dl { display: flex; flex-direction: column; align-items: center; gap: 9px; margin: 0 0 24px; }
+.cv-dl-btn { min-width: min(100%, 264px); justify-content: center; }
+.cv-dl-note { font-size: .8rem; color: var(--muted); margin: 0; text-align: center; }
+
 /* footer credit bar */
 .footer {
   padding: 14px 0 16px;
