@@ -95,3 +95,5 @@
     sections.forEach(function (s) { spy.observe(s); });
   }
 })();
+
+/* build: 2 */
